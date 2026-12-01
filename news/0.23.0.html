@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Release 0.23.0: native games and a sturdier OS - MicroPythonOS</title>
+    <meta name="description" content="MicroPythonOS 0.23.0 runs Doom and Duke Nukem 3D as native engines from flash, adds a flash-friendly filesystem with defragmentation, multitouch gestures, and an updater that notices a truncated download and can always retry.">
+    <link rel="canonical" href="https://micropythonos.com/news/0.23.0.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MicroPythonOS">
+    <meta property="og:title" content="Release 0.23.0: native games and a sturdier OS">
+    <meta property="og:description" content="Doom and Duke Nukem 3D run as native engines from flash, a flash-friendly filesystem with defrag, multitouch, and an updater that retries.">
+    <meta property="og:url" content="https://micropythonos.com/news/0.23.0.html">
+    <meta property="og:image" content="https://micropythonos.com/images/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0A4D68">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav>
+        <div class="nav-container">
+            <a class="logo" href="../"><img src="../images/MicroPythonOS-logo-white(alpha)-long.svg" alt="MicroPythonOS"></a>
+            <ul id="nav-links">
+                <li><a href="./" aria-current="page">News</a></li>
+                <li><a href="https://web.MicroPythonOS.com/" target="_blank">Try</a></li>
+                <li><a href="https://install.micropythonos.com/" target="_blank">Install</a></li>
+                <li><a href="https://github.com/MicroPythonOS/MicroPythonOS/releases" target="_blank">Download</a></li>
+                <li><a href="https://chat.MicroPythonOS.com" target="_blank">Community</a></li>
+                <li><a href="https://docs.MicroPythonOS.com" target="_blank">Documentation</a></li>
+                <li><a href="mailto:info@MicroPythonOS.com">Contact</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Release 0.23.0: native games and a sturdier OS</h1>
+        <p>1 December 2026 &middot; Release notes</p>
+    </header>
+
+    <div class="container" id="main">
+        <section class="article">
+            <p class="article-lead">MicroPythonOS 0.23.0 turns the badge into a small console: Doom and Duke Nukem 3D now run as native engines loaded from flash, with real menus, sound and savegames. The same release makes storage ready for assets that size, adds multitouch, and fixes an update bug that could quietly install half a file.</p>
+
+            <h2 id="games">Games, loaded from flash</h2>
+
+            <p>A native module used to be limited by the badge's executable RAM: an engine the size of Doom could not fit, no matter how much free memory the system reported. 0.23.0 adds a loader that keeps the engine in a flash partition and runs it straight from there (XIP), so the size limit is gone. The host keeps owning the panel, the audio device and the filesystem; the engine only draws and ticks.</p>
+
+            <p>The engine can run on a FreeRTOS task of its own, with C-only services for input, its log and its assets, and a two-buffer frame hand-off to the activity. Long start-ups report a phase and a percentage, so a texture preload no longer looks like a hang. Doom runs at 18&ndash;19&nbsp;fps on a MaTouch, reading its WAD through the host's file callbacks and mixing its sound into the host's audio sink.</p>
+
+            <p>The Duke Nukem 3D port uses the same contract and goes further: its menus, level loading, savegames and OPL music all run inside the core, while the activity answers file requests from the frame loop so the engine never touches storage itself.</p>
+
+            <h2 id="touch">Touch, with two thumbs</h2>
+
+            <p>Panels that report more than one point now expose all of them. GT911 and FT6x36 drivers read every touch and keep its slot, and a new <code>MultiTouchGesture</code> turns a pair of fingers into pinch, rotation, pan and a moving centre. Native games can poll the same driver for two thumbs at once, with one state per finger and one owner per zone, so a second thumb landing does not steal the first one's joystick.</p>
+
+            <h2 id="storage">A filesystem built for big files</h2>
+
+            <p>Reading a game's assets from LittleFS costs about 1.3&nbsp;MB/s; the flash itself can do several times that. 0.23.0 ships littlefs2e, a fork that adds contiguous <em>extent</em> files which map directly from flash, plus a defragmenter that moves files and directory metadata in one C pass. The AppStore uses it to make room for large installs and shows a progress line while it works.</p>
+
+            <h2 id="updater">An updater that notices a broken download</h2>
+
+            <p>The OS updater had a failure mode that was hard to believe until it happened: a WiFi blip closed the connection in the middle of an update, the download library read that as the end of the file and reported success, and the image only failed later, when the bootloader refused to activate it. The updater now compares what arrived with the size the server promised and resumes from the point it stopped. When a download pauses, a <strong>Retry</strong> button is available in every state, including "waiting for WiFi", and it resumes a partial download instead of starting over. A failed check while the WiFi link is up is reported as a server problem rather than "waiting for WiFi".</p>
+
+            <h2>Smaller things worth knowing</h2>
+
+            <ul>
+                <li>The AppStore can use uPyStore as a second source, with verified staged installs and launcher checks; BadgeHub remains the default.</li>
+                <li>NIP-44 is about 100&times; faster on MicroPython, so an 11&nbsp;KB payload takes 32&nbsp;ms on an ESP32-S3 instead of 3.6&nbsp;s.</li>
+                <li>AES encryption no longer prints the plaintext it is encrypting to the console.</li>
+                <li>InputActivity can validate a scanned QR code and warn before you save the wrong one.</li>
+                <li>Desktop keyboard: one arrow press moves the focus once, a key pressed while another is held still gets its own press, and Home opens the drawer like the badge's MENU button.</li>
+                <li>A key released after the screen changed is swallowed instead of clicking the new screen's focused widget.</li>
+            </ul>
+
+            <h2>How to get it</h2>
+
+            <p>If you are already running MicroPythonOS, open <strong>Settings &rarr; OS Update</strong>: the update is delivered over the air, and the boot partition alternates so a bad update is recoverable. This release is the first whose updater can also resume a download that a flaky network interrupted.</p>
+
+            <p>If you are starting fresh, the <a href="https://install.micropythonos.com/">web installer</a> flashes a supported board from the browser, and <a href="https://web.micropythonos.com/">the browser build</a> lets you try the OS without any hardware at all.</p>
+
+            <p class="article-footer">
+                The complete, user-facing list of changes is in the
+                <a href="https://github.com/MicroPythonOS/MicroPythonOS/releases/tag/0.23.0">release notes</a>.
+                Found a bug? <a href="https://github.com/MicroPythonOS/MicroPythonOS/issues">Open an issue</a>,
+                or say hello in the <a href="https://chat.MicroPythonOS.com">community chat</a>.
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <p>© <span id="copyright-year">3000</span> MicroPythonOS. All rights reserved.</p>
+        <div class="social-links">
+            <a href="./">News</a> |
+            <a href="https://chat.MicroPythonOS.com" target="_blank">Community Chat</a> |
+            <a href="https://github.com/MicroPythonOS" target="_blank">GitHub</a> |
+            <a href="https://docs.MicroPythonOS.com" target="_blank">Documentation</a> |
+            <a href="mailto:info@MicroPythonOS.com">Email</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+        function toggleMenu(button) {
+            const navLinks = document.getElementById('nav-links');
+            const open = navLinks.classList.toggle('active');
+            if (button) button.setAttribute('aria-expanded', String(open));
+        }
+    </script>
+</body>
+</html>

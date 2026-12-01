@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://micropythonos.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Release 0.23.0: native games and a sturdier OS</title>
+      <link>https://micropythonos.com/news/0.23.0.html</link>
+      <guid isPermaLink="true">https://micropythonos.com/news/0.23.0.html</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+      <description>MicroPythonOS 0.23.0 runs Doom and Duke Nukem 3D as native engines from flash, adds littlefs2e extents and defragmentation, multitouch gestures, and an OS updater that notices a truncated download and can always retry.</description>
+    </item>
+    <item>
       <title>Release 0.22.0: MP3 and video playback</title>
       <link>https://micropythonos.com/news/0.22.0.html</link>
       <guid isPermaLink="true">https://micropythonos.com/news/0.22.0.html</guid>

@@ -57,9 +57,9 @@
         <!-- <h1>MicroPythonOS</h1> -->
         <img src="images/MicroPythonOS-logo-white(alpha)-long.svg" alt="MicroPythonOS Logo" class="logo-header">
         <p>The Only Operating System Built with MicroPython!</p>
-        <a class="release-badge" href="news/0.22.0.html">
-            <span class="release-badge-tag">Release 0.22.0</span>
-            MP3 and video playback on a microcontroller &rarr;
+        <a class="release-badge" href="news/0.23.0.html">
+            <span class="release-badge-tag">Release 0.23.0</span>
+            Native games from flash and an updater that retries &rarr;
         </a>
         <div class="hero-buttons">
             <a href="https://docs.micropythonos.com/" target="_blank" class="cta-button">Documentation</a>
@@ -73,20 +73,20 @@
         <section id="whats-new">
             <h2>What's new</h2>
             <div class="news-grid">
-                <a class="news-card" href="news/0.22.0.html">
-                    <span class="news-card-meta">Release 0.22.0 &middot; 15 November 2026</span>
-                    <h3>MP3 and video playback</h3>
-                    <p>A native MPEG-1/2/2.5 Layer&nbsp;III decoder plays MP3 from flash or SD card while the UI keeps rendering, with pause, resume and frame-accurate seeking. The video player gains the same controls.</p>
+                <a class="news-card" href="news/0.23.0.html#games">
+                    <span class="news-card-meta">Release 0.23.0 &middot; 1 December 2026</span>
+                    <h3>Doom and Duke Nukem 3D, from flash</h3>
+                    <p>A native engine now lives in a flash partition and runs straight from there, so it is no longer limited by executable RAM. The badge keeps owning the panel, the audio and the filesystem while the engine draws and ticks.</p>
                 </a>
-                <a class="news-card" href="news/0.22.0.html#games">
-                    <span class="news-card-meta">Release 0.22.0 &middot; 15 November 2026</span>
-                    <h3>Games at 56 frames per second</h3>
-                    <p>A new native renderer lets a C engine own its own surface and present only the rows it changed. Breakout went from 7.6 to 56&nbsp;fps on a 320&times;240 badge, with no flicker.</p>
+                <a class="news-card" href="news/0.23.0.html#storage">
+                    <span class="news-card-meta">Release 0.23.0 &middot; 1 December 2026</span>
+                    <h3>A filesystem for big assets</h3>
+                    <p>littlefs2e adds contiguous extent files that map directly from flash, plus a defragmenter that moves files and metadata in one C pass. The AppStore uses it to make room for large installs.</p>
                 </a>
-                <a class="news-card" href="news/0.22.0.html#audio">
-                    <span class="news-card-meta">Release 0.22.0 &middot; 15 November 2026</span>
-                    <h3>Sound from a bare piezo</h3>
-                    <p>The passive buzzer on badge boards is now a real playback output, driven from a timer-fed ring buffer, so WAV and MP3 play on hardware that has no audio codec at all.</p>
+                <a class="news-card" href="news/0.23.0.html#updater">
+                    <span class="news-card-meta">Release 0.23.0 &middot; 1 December 2026</span>
+                    <h3>An update that retries</h3>
+                    <p>The updater now compares what arrived with the size the server promised, resumes a download that a flaky network interrupted, and always offers a Retry button that continues from where it stopped.</p>
                 </a>
             </div>
             <p class="news-more"><a href="news/">All news and release notes &rarr;</a></p>
