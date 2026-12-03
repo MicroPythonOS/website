@@ -13,6 +13,12 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://micropythonos.com/news/0.23.1.html</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://micropythonos.com/news/0.23.0.html</loc>
         <lastmod>2026-12-01</lastmod>
         <changefreq>yearly</changefreq>

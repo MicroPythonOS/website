@@ -57,9 +57,9 @@
         <!-- <h1>MicroPythonOS</h1> -->
         <img src="images/MicroPythonOS-logo-white(alpha)-long.svg" alt="MicroPythonOS Logo" class="logo-header">
         <p>The Only Operating System Built with MicroPython!</p>
-        <a class="release-badge" href="news/0.23.0.html">
-            <span class="release-badge-tag">Release 0.23.0</span>
-            Native games from flash and an updater that retries &rarr;
+        <a class="release-badge" href="news/0.23.1.html">
+            <span class="release-badge-tag">Release 0.23.1</span>
+            Install and update again when Wi-Fi is up &rarr;
         </a>
         <div class="hero-buttons">
             <a href="https://docs.micropythonos.com/" target="_blank" class="cta-button">Documentation</a>
@@ -73,20 +73,20 @@
         <section id="whats-new">
             <h2>What's new</h2>
             <div class="news-grid">
-                <a class="news-card" href="news/0.23.0.html#games">
-                    <span class="news-card-meta">Release 0.23.0 &middot; 1 December 2026</span>
-                    <h3>Doom and Duke Nukem 3D, from flash</h3>
-                    <p>A native engine now lives in a flash partition and runs straight from there, so it is no longer limited by executable RAM. The badge keeps owning the panel, the audio and the filesystem while the engine draws and ticks.</p>
+                <a class="news-card" href="news/0.23.1.html#connectivity">
+                    <span class="news-card-meta">Release 0.23.1 &middot; 3 December 2026</span>
+                    <h3>Online means online</h3>
+                    <p>The connectivity check now reads the Wi-Fi driver instead of the last eight-second sample, so an AppStore install or an OS update is no longer refused as &ldquo;offline&rdquo; right after boot or a brief drop.</p>
                 </a>
-                <a class="news-card" href="news/0.23.0.html#storage">
-                    <span class="news-card-meta">Release 0.23.0 &middot; 1 December 2026</span>
-                    <h3>A filesystem for big assets</h3>
-                    <p>littlefs2e adds contiguous extent files that map directly from flash, plus a defragmenter that moves files and metadata in one C pass. The AppStore uses it to make room for large installs.</p>
+                <a class="news-card" href="news/0.23.1.html#updater">
+                    <span class="news-card-meta">Release 0.23.1 &middot; 3 December 2026</span>
+                    <h3>A fresh check on open</h3>
+                    <p>OSUpdate checks the server again whenever you open it, instead of showing the result of the last background check. A release published since boot no longer waits a day to appear.</p>
                 </a>
-                <a class="news-card" href="news/0.23.0.html#updater">
-                    <span class="news-card-meta">Release 0.23.0 &middot; 1 December 2026</span>
-                    <h3>An update that retries</h3>
-                    <p>The updater now compares what arrived with the size the server promised, resumes a download that a flaky network interrupted, and always offers a Retry button that continues from where it stopped.</p>
+                <a class="news-card" href="news/0.23.1.html#display">
+                    <span class="news-card-meta">Release 0.23.1 &middot; 3 December 2026</span>
+                    <h3>Positive colours on the 3.5-inch board</h3>
+                    <p>The ST7796 init sequence now enables display inversion, so the Waveshare ESP32-S3-Touch-LCD-3.5 renders correct colours instead of everything in negative.</p>
                 </a>
             </div>
             <p class="news-more"><a href="news/">All news and release notes &rarr;</a></p>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Release 0.23.1: online means online - MicroPythonOS</title>
+    <meta name="description" content="MicroPythonOS 0.23.1 makes the AppStore and the OS updater trust the live Wi-Fi link, checks for updates when OSUpdate opens, and fixes inverted colours on the Waveshare 3.5-inch board.">
+    <link rel="canonical" href="https://micropythonos.com/news/0.23.1.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MicroPythonOS">
+    <meta property="og:title" content="Release 0.23.1: online means online">
+    <meta property="og:description" content="Install and update again when Wi-Fi is up, a fresh update check when OSUpdate opens, and correct colours on the Waveshare 3.5-inch board.">
+    <meta property="og:url" content="https://micropythonos.com/news/0.23.1.html">
+    <meta property="og:image" content="https://micropythonos.com/images/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0A4D68">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav>
+        <div class="nav-container">
+            <a class="logo" href="../"><img src="../images/MicroPythonOS-logo-white(alpha)-long.svg" alt="MicroPythonOS"></a>
+            <ul id="nav-links">
+                <li><a href="./" aria-current="page">News</a></li>
+                <li><a href="https://web.MicroPythonOS.com/" target="_blank">Try</a></li>
+                <li><a href="https://install.micropythonos.com/" target="_blank">Install</a></li>
+                <li><a href="https://github.com/MicroPythonOS/MicroPythonOS/releases" target="_blank">Download</a></li>
+                <li><a href="https://chat.MicroPythonOS.com" target="_blank">Community</a></li>
+                <li><a href="https://docs.MicroPythonOS.com" target="_blank">Documentation</a></li>
+                <li><a href="mailto:info@MicroPythonOS.com">Contact</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Release 0.23.1: online means online</h1>
+        <p>3 December 2026 &middot; Release notes</p>
+    </header>
+
+    <div class="container" id="main">
+        <section class="article">
+            <p class="article-lead">MicroPythonOS 0.23.1 is a patch release. It fixes a 0.23.0 regression that could refuse an AppStore install or an OS update on a badge whose Wi-Fi was connected, and it corrects the colours on one display.</p>
+
+            <h2 id="connectivity">A connected badge is no longer &ldquo;offline&rdquo;</h2>
+
+            <p>The connectivity manager used to answer &ldquo;are we online?&rdquo; with the result of its last background check, which runs every eight seconds. After boot, or after a brief Wi-Fi drop, the link could already be back while that saved answer still said offline. 0.23.0 added a pre-flight check to the AppStore, so the stale answer became a hard error: <em>Offline: connect WiFi and retry</em> &mdash; on a badge whose status bar showed a connected network. The OS updater&rsquo;s download and pause paths read the same flag.</p>
+
+            <p><code>is_online()</code> now asks the Wi-Fi driver on every call, the same way <code>is_wifi_connected()</code> already did. The eight-second timer still tracks the transitions that drive callbacks and reconnection; it is no longer the only source of truth.</p>
+
+            <h2 id="updater">OSUpdate checks when you open it</h2>
+
+            <p>Opening OSUpdate now checks the server again instead of showing the result of the last background check, which runs after boot and then once a day. A release published in the meantime no longer stays hidden until the next reboot, and a check that previously ended in &ldquo;No update&rdquo; or an error can be repeated from the app.</p>
+
+            <h2 id="display">Correct colours on the Waveshare 3.5-inch</h2>
+
+            <p>The ST7796 init sequence now enables display inversion (INVON), as the ST7789 sequence already did. Without it the Waveshare ESP32-S3-Touch-LCD-3.5 rendered everything in negative &mdash; a fault that can pass for a dark theme until a photo or a camera preview makes it obvious.</p>
+
+            <h2>How to get it</h2>
+
+            <p>If you are already running MicroPythonOS, open <strong>Settings &rarr; OS Update</strong>: the update is delivered over the air, and the boot partition alternates so a bad update is recoverable.</p>
+
+            <p>If you are starting fresh, the <a href="https://install.micropythonos.com/">web installer</a> flashes a supported board from the browser, and <a href="https://web.micropythonos.com/">the browser build</a> lets you try the OS without any hardware at all.</p>
+
+            <p class="article-footer">
+                The complete, user-facing list of changes is in the
+                <a href="https://github.com/MicroPythonOS/MicroPythonOS/releases/tag/0.23.1">release notes</a>.
+                Found a bug? <a href="https://github.com/MicroPythonOS/MicroPythonOS/issues">Open an issue</a>,
+                or say hello in the <a href="https://chat.MicroPythonOS.com">community chat</a>.
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <p>© <span id="copyright-year">3000</span> MicroPythonOS. All rights reserved.</p>
+        <div class="social-links">
+            <a href="./">News</a> |
+            <a href="https://chat.MicroPythonOS.com" target="_blank">Community Chat</a> |
+            <a href="https://github.com/MicroPythonOS" target="_blank">GitHub</a> |
+            <a href="https://docs.MicroPythonOS.com" target="_blank">Documentation</a> |
+            <a href="mailto:info@MicroPythonOS.com">Email</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+        function toggleMenu(button) {
+            const navLinks = document.getElementById('nav-links');
+            const open = navLinks.classList.toggle('active');
+            if (button) button.setAttribute('aria-expanded', String(open));
+        }
+    </script>
+</body>
+</html>
