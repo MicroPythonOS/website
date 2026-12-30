@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Release 0.24.0: a bigger filesystem and safer installs - MicroPythonOS</title>
+    <meta name="description" content="MicroPythonOS 0.24.0 grows the ESP32-S3 badge filesystem from 7 MB to 9 MB, stages App Store installs so a failed update keeps the installed version, preloads uPyStore as its own app, and runs native modules from PSRAM.">
+    <link rel="canonical" href="https://micropythonos.com/news/0.24.0.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MicroPythonOS">
+    <meta property="og:title" content="Release 0.24.0: a bigger filesystem and safer installs">
+    <meta property="og:description" content="9 MB of storage on the Fri3d badge, staged App Store installs, uPyStore as its own app, and a RAM log buffer you can read with mpos.logcat().">
+    <meta property="og:url" content="https://micropythonos.com/news/0.24.0.html">
+    <meta property="og:image" content="https://micropythonos.com/images/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Release 0.24.0: a bigger filesystem and safer installs">
+    <meta name="twitter:description" content="9 MB of storage on the Fri3d badge, staged App Store installs, uPyStore as its own app, and a RAM log buffer you can read with mpos.logcat().">
+    <meta name="twitter:image" content="https://micropythonos.com/images/og-card.png">
+    <meta name="theme-color" content="#0A4D68">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav>
+        <div class="nav-container">
+            <a class="logo" href="../"><img src="../images/MicroPythonOS-logo-white(alpha)-long.svg" alt="MicroPythonOS"></a>
+            <ul id="nav-links">
+                <li><a href="./" aria-current="page">News</a></li>
+                <li><a href="https://web.MicroPythonOS.com/" target="_blank">Try</a></li>
+                <li><a href="https://install.micropythonos.com/" target="_blank">Install</a></li>
+                <li><a href="https://github.com/MicroPythonOS/MicroPythonOS/releases" target="_blank">Download</a></li>
+                <li><a href="https://chat.MicroPythonOS.com" target="_blank">Community</a></li>
+                <li><a href="https://docs.MicroPythonOS.com" target="_blank">Documentation</a></li>
+                <li><a href="mailto:info@MicroPythonOS.com">Contact</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Release 0.24.0: a bigger filesystem and safer installs</h1>
+        <p>9 December 2026 &middot; Release notes</p>
+    </header>
+
+    <div class="container" id="main">
+        <section class="article">
+            <p class="article-lead">MicroPythonOS 0.24.0 makes room on the badge: 16&nbsp;MB ESP32-S3 images gain 2&nbsp;MB of filesystem, App Store installs are staged so an interrupted update cannot break an installed app, and native modules can run from PSRAM.</p>
+
+            <h2>More storage on the Fri3d badge</h2>
+
+            <p>Native engines live as littlefs2e extents in the app directory now, so the reserved <code>retro-core</code> and <code>duke3d-go</code> slots are gone from the 16&nbsp;MB ESP32-S3 badge images. The filesystem grows from 7&nbsp;MB to 9&nbsp;MB, from <code>0x710000</code> to the end of flash. The Fri3d badge theme, <code>farts.wav</code> and a kitten image join the preloaded sample data.</p>
+
+            <h2 id="install">App Store installs that cannot break an app</h2>
+
+            <p>An install streams into a staging folder and is renamed into <code>apps/</code> only after the whole package validates. A failed or interrupted update keeps the installed version instead of leaving a half-written one, and a reset in the middle is finished or cleaned up at boot. The package is never written to flash, so an install needs room for one copy of the app instead of the <code>.mpk</code> plus the extracted result.</p>
+
+            <p>uPyStore is now a separate app preloaded from BadgeHub (<code>com.freakstudio.upystore</code>), and the AppStore no longer carries it as a source, so a fresh image has both the built-in AppStore and the FreakStudio storefront.</p>
+
+            <h2 id="psram">Native modules from PSRAM</h2>
+
+            <p>On the ESP32-S3 and ESP32-P4, a native module can execute from PSRAM through page-list MMU mappings, falling back to internal executable RAM when that is an option. Original ESP32 and no-PSRAM builds keep the internal-only path. The Xtensa linker also gained two fixes for multi-object modules: section-symbol GOT entries are keyed per object and <code>R_XTENSA_32</code> addends are honoured, removing silent corruption in modules built from several object files.</p>
+
+            <p>Two <code>mpos_core</code> ABIs extend what a flash-resident engine can do: ABI&nbsp;12 adds direct file callbacks for a core running on the MicroPython task, and ABI&nbsp;13 adds a touch-menu API so the host can tap a menu row and drag a list by finger travel. A core built before ABI&nbsp;13 keeps running with gameplay touch only.</p>
+
+            <h2 id="games">Games and controller changes</h2>
+
+            <p>On the MaTouch ESP32-S3 SPI 2.8-inch, the BOOT button is a keypad input that still goes back and now declares itself as the board's button, so Doom and Duke&nbsp;3D can use it to fire. The camera's touch repair no longer grabs whichever input device happens to be first. <code>InputManager.register_indev(..., button_keys=...)</code> lets any board declare the keys its buttons can send, and <code>KeyHolds</code> releases each input source on its own so lifting a thumb no longer cancels a trigger a physical button still holds.</p>
+
+            <h2 id="logging">A log that survives without a cable</h2>
+
+            <p>The log is kept in a RAM ring buffer and read with <code>mpos.logcat()</code> (or the controller's <code>logcat</code> action); only errors still go to the UART. A badge without a cable keeps its recent history, and routine boot warnings no longer interleave with a host's raw-REPL session on boards whose UART REPL is shared with the asyncio REPL.</p>
+
+            <h2>Smaller things worth knowing</h2>
+
+            <ul>
+                <li>The web build's status bar shows its real OS version and news link, stamped from <code>build_info.py</code> at build time instead of a hardcoded release.</li>
+                <li><code>mpos_controller.py push</code> gained <code>--stop-tasks</code> and <code>--stream</code>, so a board whose UART REPL shares stdin with the OS's asyncio REPL can receive a multi-megabyte file in parts with a device-side CRC check.</li>
+                <li>Permanent QEMU and MaTouch coverage now exercises the PSRAM loader and the old-versus-new Xtensa linker behaviour.</li>
+            </ul>
+
+            <h2>How to get it</h2>
+
+            <p>If you are already running MicroPythonOS, open <strong>Settings &rarr; OS Update</strong>: the update is delivered over the air, and the boot partition alternates so a bad update is recoverable.</p>
+
+            <p>If you are starting fresh, the <a href="https://install.micropythonos.com/">web installer</a> flashes a supported board from the browser, and <a href="https://web.micropythonos.com/">the browser build</a> lets you try the OS without any hardware at all.</p>
+
+            <p class="article-footer">
+                The complete, user-facing list of changes is in the
+                <a href="https://github.com/MicroPythonOS/MicroPythonOS/releases/tag/0.24.0">release notes</a>.
+                Found a bug? <a href="https://github.com/MicroPythonOS/MicroPythonOS/issues">Open an issue</a>,
+                or say hello in the <a href="https://chat.MicroPythonOS.com">community chat</a>.
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <p>© <span id="copyright-year">3000</span> MicroPythonOS. All rights reserved.</p>
+        <div class="social-links">
+            <a href="./">News</a> |
+            <a href="https://chat.MicroPythonOS.com" target="_blank">Community Chat</a> |
+            <a href="https://github.com/MicroPythonOS" target="_blank">GitHub</a> |
+            <a href="https://docs.MicroPythonOS.com" target="_blank">Documentation</a> |
+            <a href="mailto:info@MicroPythonOS.com">Email</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+        function toggleMenu(button) {
+            const navLinks = document.getElementById('nav-links');
+            const open = navLinks.classList.toggle('active');
+            if (button) button.setAttribute('aria-expanded', String(open));
+        }
+    </script>
+</body>
+</html>

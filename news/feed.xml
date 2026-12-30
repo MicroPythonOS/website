@@ -7,6 +7,20 @@
     <language>en</language>
     <atom:link href="https://micropythonos.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Release 0.25.0: the T-Deck, a P4 camera, and sturdier radios</title>
+      <link>https://micropythonos.com/news/0.25.0.html</link>
+      <guid isPermaLink="true">https://micropythonos.com/news/0.25.0.html</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <description>MicroPythonOS 0.25.0 adds the LilyGO T-Deck and T-Deck Plus, brings a working MIPI-CSI camera and a dedicated image to the ESP32-P4, and makes Bluetooth, Wi-Fi and audio recover instead of dropping out.</description>
+    </item>
+    <item>
+      <title>Release 0.24.0: a bigger filesystem and safer installs</title>
+      <link>https://micropythonos.com/news/0.24.0.html</link>
+      <guid isPermaLink="true">https://micropythonos.com/news/0.24.0.html</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+      <description>MicroPythonOS 0.24.0 grows the ESP32-S3 badge filesystem from 7 MB to 9 MB, stages App Store installs so a failed update keeps the installed version, preloads uPyStore as its own app, and runs native modules from PSRAM.</description>
+    </item>
+    <item>
       <title>Release 0.23.1: online means online</title>
       <link>https://micropythonos.com/news/0.23.1.html</link>
       <guid isPermaLink="true">https://micropythonos.com/news/0.23.1.html</guid>

@@ -2,15 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://micropythonos.com/</loc>
-        <lastmod>2026-12-01</lastmod>
+        <lastmod>2026-12-23</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
         <loc>https://micropythonos.com/news/</loc>
-        <lastmod>2026-12-01</lastmod>
+        <lastmod>2026-12-23</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://micropythonos.com/news/0.25.0.html</loc>
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://micropythonos.com/news/0.24.0.html</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://micropythonos.com/news/0.23.1.html</loc>

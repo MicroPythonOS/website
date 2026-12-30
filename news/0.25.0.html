@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Release 0.25.0: the T-Deck, a P4 camera, and sturdier radios - MicroPythonOS</title>
+    <meta name="description" content="MicroPythonOS 0.25.0 adds the LilyGO T-Deck and T-Deck Plus, brings a working MIPI-CSI camera and a dedicated image to the ESP32-P4, and makes Bluetooth, Wi-Fi and audio recover instead of dropping out.">
+    <link rel="canonical" href="https://micropythonos.com/news/0.25.0.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MicroPythonOS">
+    <meta property="og:title" content="Release 0.25.0: the T-Deck, a P4 camera, and sturdier radios">
+    <meta property="og:description" content="A new keyboard-and-LoRa board, an OV5647 camera on the ESP32-P4, and Bluetooth, Wi-Fi and audio that keep going after a hiccup.">
+    <meta property="og:url" content="https://micropythonos.com/news/0.25.0.html">
+    <meta property="og:image" content="https://micropythonos.com/images/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Release 0.25.0: the T-Deck, a P4 camera, and sturdier radios">
+    <meta name="twitter:description" content="A new keyboard-and-LoRa board, an OV5647 camera on the ESP32-P4, and Bluetooth, Wi-Fi and audio that keep going after a hiccup.">
+    <meta name="twitter:image" content="https://micropythonos.com/images/og-card.png">
+    <meta name="theme-color" content="#0A4D68">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav>
+        <div class="nav-container">
+            <a class="logo" href="../"><img src="../images/MicroPythonOS-logo-white(alpha)-long.svg" alt="MicroPythonOS"></a>
+            <ul id="nav-links">
+                <li><a href="./" aria-current="page">News</a></li>
+                <li><a href="https://web.MicroPythonOS.com/" target="_blank">Try</a></li>
+                <li><a href="https://install.micropythonos.com/" target="_blank">Install</a></li>
+                <li><a href="https://github.com/MicroPythonOS/MicroPythonOS/releases" target="_blank">Download</a></li>
+                <li><a href="https://chat.MicroPythonOS.com" target="_blank">Community</a></li>
+                <li><a href="https://docs.MicroPythonOS.com" target="_blank">Documentation</a></li>
+                <li><a href="mailto:info@MicroPythonOS.com">Contact</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Release 0.25.0: the T-Deck, a P4 camera, and sturdier radios</h1>
+        <p>23 December 2026 &middot; Release notes</p>
+    </header>
+
+    <div class="container" id="main">
+        <section class="article">
+            <p class="article-lead">MicroPythonOS 0.25.0 adds a new keyboard-and-LoRa board, gives the ESP32-P4 a working camera and its own image for revision&nbsp;v3 chips, and makes Bluetooth, Wi-Fi and audio recover from the failures that used to need a restart.</p>
+
+            <h2 id="tdeck">The LilyGO T-Deck and T-Deck Plus</h2>
+
+            <p>Both boards are detected automatically now. The T-Deck brings a 320&times;240 landscape display on an 80&nbsp;MHz SPI bus, GT911 touch, its I2C keyboard and trackball, a speaker and ES7210 microphone, a TF card, battery level and an SX1262 LoRa radio; the Plus adds a GPS at 38400&nbsp;baud. Rolling the trackball moves the focus, a click is Enter and a long click goes back.</p>
+
+            <p>The board files were tuned for what the hardware actually needs. Its two display buffers are smaller, leaving 19&nbsp;KB more internal RAM for app threads &mdash; a MeshCore app could not start its radio thread before. The LoRa driver sends each command as one SPI transfer and uses the T-Deck's 1.8&nbsp;V TCXO setting, so a display refresh can no longer land between the bytes of a radio command. On the Fri3d&nbsp;2026 the radio's chip select is driven by the SPI hardware at 8&nbsp;MHz for the same reason.</p>
+
+            <h2 id="camera">A camera for the ESP32-P4 4.3-inch</h2>
+
+            <p>The MIPI-CSI connector on the Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 works with an OV5647 module: a live preview, and pictures encoded by the P4's hardware JPEG encoder. A 480&times;480 photo is about 30&nbsp;KB and takes around 0.2&nbsp;s, where the raw frame is 461&nbsp;KB. The new <code>csicam</code> module and Espressif's esp_video 2.6.0 are built in, and <code>machine.I2C</code> moved to ESP-IDF's <code>i2c_master</code> driver because the sensor is controlled over the bus that touch and the audio codec share.</p>
+
+            <p>Revision&nbsp;v3 of the ESP32-P4 cannot run the image built for v0.x and v1.x chips, so there is a separate <code>esp32p4-rev3</code> image. OSUpdate offers it to a v3 chip automatically, and a release is stopped if its files are missing. The v3 builds use ESP-IDF 5.5.5; the P4 firmware also runs from PSRAM now, which stops the MIPI-DSI display blinking while the flash is written.</p>
+
+            <h2 id="wireless">Bluetooth and Wi-Fi that recover</h2>
+
+            <p>Starting Bluetooth could reset the board when the controller could not get its internal RAM. <code>active(True)</code> now raises an <code>OSError</code> instead &mdash; <code>ENOMEM</code> for a shortage, <code>EIO</code> for other failures &mdash; and a start that times out shuts NimBLE down and gives its memory back. On the ESP32-S3 the NimBLE host's buffers live in PSRAM, so a Bluetooth session needs about 39&nbsp;KB of internal RAM instead of about 60&nbsp;KB.</p>
+
+            <p>On the ESP32-P4 the Bluetooth patches cover the ESP32-C6 co-processor: Bluetooth starts with esp_hosted 2.5.2 or newer, and late replies no longer confuse the next Wi-Fi request or stop Wi-Fi until a restart. When Wi-Fi traffic runs out of internal RAM, transfers slow down instead of resetting the board.</p>
+
+            <h2 id="sound">Sound, typing and navigation</h2>
+
+            <p>A blocking <code>machine.I2S</code> write used to hold up every other Python thread until the audio had played, up to half a second at a time; the screen, touch and network keep going while a sound plays now, and other threads keep running during a TLS handshake. WAV and MP3 clips no longer go silent when a network app leaves little internal RAM, and the MP3 decoder no longer waits for a redraw between frames. Typing and backspace work at the cursor in the on-screen keyboard, and going back from an app keeps its screen visible while the previous one slides in instead of showing a blank frame.</p>
+
+            <h2>Smaller things worth knowing</h2>
+
+            <ul>
+                <li>An HTTPS request no longer checks a server certificate that was never validated anyway, saving about a second on an ESP32-S3.</li>
+                <li>A resumed download that gets the whole file back from a server without <code>Range</code> support restarts from byte&nbsp;0 instead of failing, so a dropped connection no longer aborts an AppStore install.</li>
+                <li>An LVGL allocation the heap cannot satisfy is skipped instead of stopping the display from redrawing, and <code>lv.image.cache_drop()</code> frees a decoded image immediately.</li>
+                <li><code>btree</code> is not built on the ESP32-S3 either, so the image fits the Fri3d badge's fixed 3.5&nbsp;MiB app slot.</li>
+            </ul>
+
+            <h2>How to get it</h2>
+
+            <p>If you are already running MicroPythonOS, open <strong>Settings &rarr; OS Update</strong>: the update is delivered over the air, and the boot partition alternates so a bad update is recoverable.</p>
+
+            <p>If you are starting fresh, the <a href="https://install.micropythonos.com/">web installer</a> flashes a supported board from the browser, and <a href="https://web.micropythonos.com/">the browser build</a> lets you try the OS without any hardware at all.</p>
+
+            <p class="article-footer">
+                The complete, user-facing list of changes is in the
+                <a href="https://github.com/MicroPythonOS/MicroPythonOS/releases/tag/0.25.0">release notes</a>.
+                Found a bug? <a href="https://github.com/MicroPythonOS/MicroPythonOS/issues">Open an issue</a>,
+                or say hello in the <a href="https://chat.MicroPythonOS.com">community chat</a>.
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <p>© <span id="copyright-year">3000</span> MicroPythonOS. All rights reserved.</p>
+        <div class="social-links">
+            <a href="./">News</a> |
+            <a href="https://chat.MicroPythonOS.com" target="_blank">Community Chat</a> |
+            <a href="https://github.com/MicroPythonOS" target="_blank">GitHub</a> |
+            <a href="https://docs.MicroPythonOS.com" target="_blank">Documentation</a> |
+            <a href="mailto:info@MicroPythonOS.com">Email</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+        function toggleMenu(button) {
+            const navLinks = document.getElementById('nav-links');
+            const open = navLinks.classList.toggle('active');
+            if (button) button.setAttribute('aria-expanded', String(open));
+        }
+    </script>
+</body>
+</html>
