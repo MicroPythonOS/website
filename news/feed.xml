@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://micropythonos.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Release 0.26.0: power management and a calmer UI</title>
+      <link>https://micropythonos.com/news/0.26.0.html</link>
+      <guid isPermaLink="true">https://micropythonos.com/news/0.26.0.html</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 +0000</pubDate>
+      <description>MicroPythonOS 0.26.0 adds a new PowerManager and DisplayManager, configurable wake sources, deep-sleep wake paths, T-Watch 2020 support, faster Waveshare P4 touch, and small fixes across Settings, notifications, Wi-Fi and boards.</description>
+    </item>
+    <item>
       <title>Release 0.25.0: the T-Deck, a P4 camera, and sturdier radios</title>
       <link>https://micropythonos.com/news/0.25.0.html</link>
       <guid isPermaLink="true">https://micropythonos.com/news/0.25.0.html</guid>

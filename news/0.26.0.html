@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Release 0.26.0: power management and a calmer UI - MicroPythonOS</title>
+    <meta name="description" content="MicroPythonOS 0.26.0 is a stabilization release with a new PowerManager and DisplayManager, configurable wake sources, faster Waveshare P4 touch, T-Watch 2020 support, and small UI and board fixes.">
+    <link rel="canonical" href="https://micropythonos.com/news/0.26.0.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MicroPythonOS">
+    <meta property="og:title" content="Release 0.26.0: power management and a calmer UI">
+    <meta property="og:description" content="Screen dimming and wake controls, deep-sleep wake sources, a new T-Watch board, and fixes across Settings, notifications, Wi-Fi and board support.">
+    <meta property="og:url" content="https://micropythonos.com/news/0.26.0.html">
+    <meta property="og:image" content="https://micropythonos.com/images/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Release 0.26.0: power management and a calmer UI">
+    <meta name="twitter:description" content="Screen dimming and wake controls, deep-sleep wake sources, a new T-Watch board, and fixes across Settings, notifications, Wi-Fi and board support.">
+    <meta name="twitter:image" content="https://micropythonos.com/images/og-card.png">
+    <meta name="theme-color" content="#0A4D68">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav>
+        <div class="nav-container">
+            <a class="logo" href="../"><img src="../images/MicroPythonOS-logo-white(alpha)-long.svg" alt="MicroPythonOS"></a>
+            <ul id="nav-links">
+                <li><a href="./" aria-current="page">News</a></li>
+                <li><a href="https://web.MicroPythonOS.com/" target="_blank">Try</a></li>
+                <li><a href="https://install.micropythonos.com/" target="_blank">Install</a></li>
+                <li><a href="https://github.com/MicroPythonOS/MicroPythonOS/releases" target="_blank">Download</a></li>
+                <li><a href="https://chat.MicroPythonOS.com" target="_blank">Community</a></li>
+                <li><a href="https://docs.MicroPythonOS.com" target="_blank">Documentation</a></li>
+                <li><a href="mailto:info@MicroPythonOS.com">Contact</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Release 0.26.0: power management and a calmer UI</h1>
+        <p>1 January 2027 &middot; Release notes</p>
+    </header>
+
+    <div class="container" id="main">
+        <section class="article">
+            <p class="article-lead">MicroPythonOS 0.26.0 is a stabilization release. It adds a proper power and display state manager, configurable wake sources and deep-sleep wake paths, basic support for the LilyGO T-Watch-2020 v1, faster touch on the Waveshare ESP32-P4 4.3-inch, and a long list of small fixes across Settings, notifications, Wi-Fi and the board files.</p>
+
+            <h2 id="power">Power management and waking</h2>
+
+            <p>Two new frameworks own what used to be scattered across board files and the launcher. <code>DisplayManager</code> tracks brightness and backlight capability, and <code>PowerManager</code> dims the screen after 30&nbsp;seconds, turns it off after a minute, and wakes it on the first touch or key without activating the control underneath. Both timers are adjustable in Settings, and an activity can hold the screen on with <code>keep_screen_on = True</code>.</p>
+
+            <p>Boards can now report PMU key and charger events, expose charging and USB state through <code>BatteryManager</code>, and handle <code>suspend()</code>/<code>deep_sleep()</code> through one path. Wake sources are configurable in <strong>Settings &rarr; Wake Sources</strong>: touch, power button, and wrist raise on boards with an IMU. The reset button is shown as an always-checked <strong>Power reset</strong>, and touch still wakes the screen when neither Touch nor Power button is enabled. With an Auto Start App chosen, waking from deep sleep goes straight to that app instead of the launcher.</p>
+
+            <h2 id="boards">New board and board fixes</h2>
+
+            <p>The LilyGO T-Watch-2020 v1 has basic board support: display, touch, AXP202 power and the PCF8563 real-time clock, with automatic detection by its power chip.</p>
+
+            <p>The Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 now polls touch every 8&nbsp;ms and reuses its GT911 read buffers, which cuts app-open latency and improves quick swipes. The Waveshare ESP32-S3-Touch-LCD-3.5 gains the PCF85063 external RTC, switches its camera off when an app closes it, no longer clicks before a sound, and no longer starts up as a LilyGO T-Deck after a restart with a noisy camera line. The Fri3d 2026 reports its backlight level, and the Squixl fuel gauge emits <code>PowerManager</code>&rsquo;s <code>battery_low</code> event at 5%.</p>
+
+            <h2 id="ui">Settings and the interface</h2>
+
+            <ul>
+                <li>About fits narrow displays and now shows memory, storage and firmware-slot usage.</li>
+                <li>Settings groups mode and theme under <strong>Appearance</strong>, and startup, sensor and storage controls under <strong>Advanced</strong>. The left-edge Back swipe distance is configurable.</li>
+                <li>Notification cards show the sending app&rsquo;s icon, with a bell fallback.</li>
+                <li>Going Home from the drawer reveals the launcher directly without a flicker, and Doom startup errors can be dismissed with OK or Back.</li>
+                <li>Wi-Fi settings put Scan QR next to the network list, read punctuation in scanned QR codes correctly, and CameraActivity returns non-ASCII QR text as text.</li>
+            </ul>
+
+            <h2 id="stability">Stability and radios</h2>
+
+            <p>The Wi-Fi network monitor starts at boot and retries an offline connection early after a lost link, so a badge recovers without an app opening the manager. NTP time sync is retried when it fails as Wi-Fi connects, and WebSocket connections close reliably when a server stops answering. On the ESP32-P4, native Doom and Duke Nukem 3D modules use the 48&nbsp;KiB MicroPython task stack and the new <code>esp32p4-rev3</code> platform key.</p>
+
+            <h2 id="smaller">Smaller things worth knowing</h2>
+
+            <ul>
+                <li>For developers: <code>BLEManager</code> is a new framework for shared BLE radio ownership, scanning, advertising, GATT server and client work, with a desktop simulation mode.</li>
+                <li>The AXP2101 driver in the firmware keeps only what the OS uses, making ESP32 images about 28&nbsp;KB smaller.</li>
+                <li>Test-only and desktop-only Python modules are no longer frozen into ESP32 images, and <code>btree</code> is off on the classic ESP32 boards too, keeping the fixed app slots within budget.</li>
+                <li>The serial console keeps pasted code that has <code>await</code> only in nested functions, comments or strings, so <code>MPOSController.ota_install()</code> no longer stalls. Desktop polling of 5 or more sockets with a non-fd object no longer crashes.</li>
+                <li><code>scripts/mpos_screen_camera.py</code> can verify several boards from one webcam frame, and its framebuffer reference transfer works over shared UART REPLs.</li>
+            </ul>
+
+            <h2>How to get it</h2>
+
+            <p>If you are already running MicroPythonOS, open <strong>Settings &rarr; OS Update</strong>: the update is delivered over the air, and the boot partition alternates so a bad update is recoverable.</p>
+
+            <p>If you are starting fresh, the <a href="https://install.micropythonos.com/">web installer</a> flashes a supported board from the browser, and <a href="https://web.micropythonos.com/">the browser build</a> lets you try the OS without any hardware at all.</p>
+
+            <p class="article-footer">
+                The complete, user-facing list of changes is in the
+                <a href="https://github.com/MicroPythonOS/MicroPythonOS/releases/tag/0.26.0">release notes</a>.
+                Found a bug? <a href="https://github.com/MicroPythonOS/MicroPythonOS/issues">Open an issue</a>,
+                or say hello in the <a href="https://chat.MicroPythonOS.com">community chat</a>.
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <p>© <span id="copyright-year">3000</span> MicroPythonOS. All rights reserved.</p>
+        <div class="social-links">
+            <a href="./">News</a> |
+            <a href="https://chat.MicroPythonOS.com" target="_blank">Community Chat</a> |
+            <a href="https://github.com/MicroPythonOS/MicroPythonOS" target="_blank">GitHub</a> |
+            <a href="https://docs.MicroPythonOS.com" target="_blank">Documentation</a> |
+            <a href="mailto:info@MicroPythonOS.com">Email</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+        function toggleMenu(button) {
+            const navLinks = document.getElementById('nav-links');
+            const open = navLinks.classList.toggle('active');
+            if (button) button.setAttribute('aria-expanded', String(open));
+        }
+    </script>
+</body>
+</html>
