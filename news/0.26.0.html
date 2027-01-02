@@ -53,15 +53,15 @@
 
             <h2 id="power">Power management and waking</h2>
 
-            <p>Two new frameworks own what used to be scattered across board files and the launcher. <code>DisplayManager</code> tracks brightness and backlight capability, and <code>PowerManager</code> dims the screen after 30&nbsp;seconds, turns it off after a minute, and wakes it on the first touch or key without activating the control underneath. Both timers are adjustable in Settings, and an activity can hold the screen on with <code>keep_screen_on = True</code>.</p>
+            <p>Two new frameworks own what used to be scattered across board files and the launcher. <code>DisplayManager</code> tracks brightness and backlight capability, and <code>PowerManager</code> dims the screen after 30&nbsp;seconds, turns it off after a minute, and wakes it on the first touch or key without activating the control underneath. Both timers are adjustable in Settings, and an activity can keep the screen on.</p>
 
-            <p>Boards can now report PMU key and charger events, expose charging and USB state through <code>BatteryManager</code>, and handle <code>suspend()</code>/<code>deep_sleep()</code> through one path. Wake sources are configurable in <strong>Settings &rarr; Wake Sources</strong>: touch, power button, and wrist raise on boards with an IMU. The reset button is shown as an always-checked <strong>Power reset</strong>, and touch still wakes the screen when neither Touch nor Power button is enabled. With an Auto Start App chosen, waking from deep sleep goes straight to that app instead of the launcher.</p>
+            <p>Boards can now report power-key and charger events, and expose charging and USB state through <code>BatteryManager</code>. Wake sources are configurable in <strong>Settings &rarr; Wake Sources</strong>: touch, power button, and wrist raise on boards with an IMU. The reset button is shown as an always-checked <strong>Power reset</strong>, and touch still wakes the screen when neither Touch nor Power button is enabled. With an Auto Start App chosen, waking from deep sleep goes straight to that app instead of the launcher.</p>
 
             <h2 id="boards">New board and board fixes</h2>
 
             <p>The LilyGO T-Watch-2020 v1 has basic board support: display, touch, AXP202 power and the PCF8563 real-time clock, with automatic detection by its power chip.</p>
 
-            <p>The Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 now polls touch every 8&nbsp;ms and reuses its GT911 read buffers, which cuts app-open latency and improves quick swipes. The Waveshare ESP32-S3-Touch-LCD-3.5 gains the PCF85063 external RTC, switches its camera off when an app closes it, no longer clicks before a sound, and no longer starts up as a LilyGO T-Deck after a restart with a noisy camera line. The Fri3d 2026 reports its backlight level, and the Squixl fuel gauge emits <code>PowerManager</code>&rsquo;s <code>battery_low</code> event at 5%.</p>
+            <p>The Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 now polls touch every 8&nbsp;ms. The Waveshare ESP32-S3-Touch-LCD-3.5 gains an external RTC, switches its camera off when an app releases it, no longer clicks before a sound, powers off and wakes from its power button/PWR, and no longer starts up as a LilyGO T-Deck after some restarts. The Fri3d 2026 keeps its display brightness across USB suspend/resume, the T-Watch S3 Plus PWR key toggles the screen, and the unPhone powers off through its shipping-mode switch.</p>
 
             <h2 id="ui">Settings and the interface</h2>
 
@@ -83,7 +83,7 @@
                 <li>For developers: <code>BLEManager</code> is a new framework for shared BLE radio ownership, scanning, advertising, GATT server and client work, with a desktop simulation mode.</li>
                 <li>The AXP2101 driver in the firmware keeps only what the OS uses, making ESP32 images about 28&nbsp;KB smaller.</li>
                 <li>Test-only and desktop-only Python modules are no longer frozen into ESP32 images, and <code>btree</code> is off on the classic ESP32 boards too, keeping the fixed app slots within budget.</li>
-                <li>The serial console keeps pasted code that has <code>await</code> only in nested functions, comments or strings, so <code>MPOSController.ota_install()</code> no longer stalls. Desktop polling of 5 or more sockets with a non-fd object no longer crashes.</li>
+                <li>The serial console keeps pasted code that has <code>await</code> only in nested functions, comments or strings. Desktop polling of sockets alongside TLS connections no longer crashes.</li>
                 <li><code>scripts/mpos_screen_camera.py</code> can verify several boards from one webcam frame, and its framebuffer reference transfer works over shared UART REPLs.</li>
             </ul>
 
